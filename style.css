@@ -1,0 +1,415 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  padding: 0;
+  margin: 0;
+
+  font-family: Arial, sans-serif;
+}
+
+.mainContainer {
+  min-height: 100vh;
+
+  display: flex;
+  flex-flow: nowrap column;
+  align-items: center;
+  justify-content: space-between;
+
+  background: radial-gradient(
+    circle,
+    rgba(242, 255, 248, 1) 0%,
+    rgba(227, 255, 235, 1) 100%
+  );
+}
+
+/*LAYOUT CONTAINER  */
+.layoutContainer {
+  width: 50%;
+  display: flex;
+  flex-flow: wrap column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+  box-shadow: 10px 10px 5px black, -2px -2px 5px black;
+
+
+  border: 1px solid black;
+  border-radius: 10px;
+
+  background: url("./assets/backgroundPhoto.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.layoutContainer label {
+  color: rgb(236, 255, 63);
+  font-weight: bolder;
+  font-size: 20px;
+}
+
+.layoutContainer select,
+.layoutContainer button {
+  min-width: 100px;
+  width: 40%;
+  margin: 0 auto 20px;
+}
+
+.layoutContainer button {
+  padding: 20px;
+  font-weight: bolder;
+}
+
+.layoutOptionsImg {
+  min-width: 200px;
+  width: 100%;
+  height: auto;
+}
+
+/* MAIN FEATURES CONTAINER */
+.mainFeaturesContainer {
+  width: 100%;
+  display: flex;
+  flex-flow: wrap column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* VIDEO BUTTONS CONTAINER */
+.videoButtonsContainer {
+  display: none;
+  width: 65%;
+  text-align: center;
+}
+
+video {
+  width: 70%;
+  min-width: 200px;
+  height: 400px;
+  margin: 10px 0;
+  border-radius: 10px;
+  box-shadow: 5px 5px 5px black, -7px -7px 5px black;
+  transform: scaleX(-1); /* Mirror the video */
+  background: #433e3e;
+}
+
+/* COUNTDOWN CONTAINER */
+@keyframes countdown {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+#countdown {
+  display: none;
+
+  position: absolute;
+  top: 20px;
+  left: 20px;
+
+  width: 80px;
+  margin: 0 0 10px;
+  padding: 9px;
+
+  text-align: center;
+  font-size: 15px;
+  font-weight: bolder;
+  font-style: italic;
+
+  z-index: 99;
+  border-radius: 10px;
+
+  background: linear-gradient(
+    0deg,
+    rgba(217, 237, 0, 1) 66%,
+    rgba(123, 255, 46, 1) 100%
+  );
+}
+
+.active {
+  animation: countdown 1s infinite ease-in-out;
+  padding: 10px 40px;
+  font-weight: bolder;
+  font-style: italic;
+}
+
+/* BUTTONS CONTAINER */
+.buttonsContainer {
+  margin-top: 15px;
+  padding: 0 20px;
+}
+
+/* PHOTOS CONTAINER */
+.photosContainer {
+  display: none;
+
+  width: 40%;
+  justify-content: center;
+  align-items: center;
+}
+
+#layoutCanvas {
+  margin: 10px 5px;
+  /* Background drawing is now handled by JS to correctly layer with captured images */
+}
+
+/* GO BACK BUTTON */
+#goBackBtn {
+  display: none;
+
+  position: absolute;
+  top: 20px;
+  right: 20px;
+
+  font-size: 11px;
+}
+
+h2 {
+  padding: 0 20px;
+  margin-bottom: 0;
+
+  text-align: center;
+  font-size: 1.7em;
+  color: #8e4b00;
+}
+
+p {
+  padding: 0 15px;
+  margin: 20px 10px;
+  font-size: 12px;
+}
+
+label {
+  margin: 20px 0 0;
+  font-size: 18px;
+  font-weight: bolder;
+}
+
+select {
+  min-width: 80px;
+  padding: 10px;
+  margin-bottom: 10px;
+
+  font-size: 15px;
+  font-weight: bolder;
+  text-align: center;
+  border-radius: 10px;
+}
+
+button {
+  margin: 0 0 10px;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+
+  background: linear-gradient(
+    90deg,
+    rgba(201, 243, 255, 1) 0%,
+    rgba(171, 255, 189, 1) 50%,
+    rgb(198, 253, 173) 100%
+  );
+  box-shadow: 3px 5px 5px gray;
+
+  &:hover {
+    background: linear-gradient(
+      90deg,
+      rgb(164, 235, 255) 0%,
+      rgba(171, 255, 189, 1) 50%,
+      rgb(175, 255, 138) 100%
+    );
+    box-shadow: 2px 2px 5px gray;
+  }
+
+  &:active {
+    background: linear-gradient(
+      90deg,
+      rgb(94, 220, 255) 0%,
+      rgb(133, 255, 160) 50%,
+      rgb(107, 241, 45) 100%
+    );
+
+    box-shadow: 0 0 5px gray;
+  }
+}
+
+h5 {
+  margin: 20px;
+  color: #8e4b00;
+
+}
+
+footer {
+  width: 100%;
+
+  text-align: center;
+
+  background: linear-gradient(
+    0deg,
+    rgba(191, 254, 255, 1) 19%,
+    rgba(255, 236, 196, 1) 100%
+  );
+}
+
+@media print {
+  body {
+    background: white;
+    margin: 0;
+  }
+
+  video,
+  button,
+  .buttonsContainer {
+    display: none;
+  }
+
+  canvas {
+    /* Apply the print size for the selected layout */
+    display: block;
+    margin: 0 auto;
+    width: 2.33in; /* Based on Layout 1 styleWidth */
+    height: 7.05in; /* Based on Layout 1 styleHeight */
+  }
+}
+
+@media (max-width: 1110px) {
+  .layoutContainer {
+    width: 70%;
+  }
+
+  .videoButtonsContainer {
+    width: 100%;
+  }
+
+  .photosContainer {
+    width: 100%;
+    padding: 20px;
+  }
+
+  #layoutCanvas {
+    margin: 10px 5px;
+  }
+}
+
+@media (max-width: 855px) {
+  body {
+    padding: 0;
+    margin: 0;
+
+    font-family: Arial, sans-serif;
+  }
+
+  h2 {
+    font-size: 23px;
+  }
+
+  .layoutContainer {
+    width: 90%;
+
+    box-shadow: 10px 10px 5px black, -1px -1px 5px black;
+  }
+
+  video {
+    height: auto;
+    margin: 20px 0 5px;
+  }
+
+  .buttonsContainer label {
+    margin: 20px 0 0;
+    font-size: 13px;
+  }
+
+  .layoutContainer label {
+    margin: 20px 0 0;
+    font-size: 15px;
+  }
+
+  .buttonsContainer select {
+    min-width: 80px;
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+
+  .buttonsContainer button {
+    margin: 0 0 10px;
+    font-size: 11px;
+  }
+
+  p {
+    font-size: 10px;
+    text-align: justify;
+  }
+
+  canvas {
+    width: 500px;
+    height: 100px;
+  }
+}
+
+@media (max-width: 495px) {
+  .layoutContainer {
+    box-shadow: 5px 5px 5px black, -1px -1px 5px black;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  #goBackBtn {
+    top: 13px;
+    right: 13px;
+    padding: 5px;
+  }
+}
+
+@media (max-width: 390px) {
+  h2 {
+    font-size: 15px;
+  }
+
+  .layoutContainer select,
+  .layoutContainer button {
+    margin: 0 auto 10px;
+  }
+
+  label,
+  .layoutContainer label {
+    margin: 20px 0 0;
+    font-size: 10px;
+  }
+
+  select {
+    min-width: 80px;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+
+  button {
+    margin: 0 0 10px;
+    padding: 3px;
+    font-size: 9px;
+  }
+
+  .active {
+    margin: 0 0 10px;
+    padding: 5px 35px;
+    font-size: 11px;
+  }
+
+  p {
+    font-size: 9px;
+  }
+
+  footer {
+    font-size: 12px;
+  }
+}

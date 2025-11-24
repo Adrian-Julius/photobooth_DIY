@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="shortcut icon"
+      href="./assets/photoboothIcon.jpg "
+      type="image/x-icon"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+
+    <title>The Memory Booth</title>
+  </head>
+  <body>
+    <div class="mainContainer">
+      <h2 id="h2Header">𝓒𝓪𝓹𝓽𝓾𝓻𝓮 𝓽𝓱𝓮 𝓜𝓮𝓶𝓸𝓻𝓲𝓮𝓼 📸</h2>
+
+      <button id="goBackBtn">❌</button>
+
+      <div class="layoutContainer">
+        <img
+          src="./assets/layoutOptions.png"
+          alt="layouts option"
+          class="layoutOptionsImg"
+        />
+
+        <label for="layoutOptions">𝓛𝓪𝔂𝓸𝓾𝓽 𝓞𝓹𝓽𝓲𝓸𝓷𝓼</label><br />
+        <select id="layoutOptions">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+        </select>
+
+        <button id="proceedBtn">𝓟𝓡𝓞𝓒𝓔𝓔𝓓 ⇨</button>
+      </div>
+
+      <div class="mainFeaturesContainer">
+        <div class="videoButtonsContainer">
+          <h2>𝓒𝓪𝓹𝓽𝓾𝓻𝓮 𝓽𝓱𝓮 𝓜𝓮𝓶𝓸𝓻𝓲𝓮𝓼 📸</h2>
+          <video id="video" autoplay></video>
+
+          <!-- <span id="countdown">3</span> -->
+
+          <div class="buttonsContainer">
+            <button id="captureBtn">𝓒𝓪𝓹𝓽𝓾𝓻𝓮 📷</button>
+
+            <button id="autoManualBtn">𝓐𝓾𝓽𝓸𝓶𝓪𝓽𝓲𝓬 🤖</button>
+
+            <button id="timerBtn">𝓣𝓲𝓶𝓮𝓻 ⌛: 3𝓼</button>
+            <button id="printBtn">𝓟𝓻𝓲𝓷𝓽 🖨️</button>
+            <button id="downloadBtn">𝓓𝓸𝔀𝓷𝓵𝓸𝓪𝓭 ⬇️</button>
+
+            <button id="clearBtn">𝓒𝓵𝓮𝓪𝓻 𝓖𝓪𝓵𝓵𝓮𝓻𝔂 🗑️</button>
+
+            <div class="filterContainer">
+              <label for="filter">𝓕𝓲𝓵𝓽𝓮𝓻</label><br />
+              <select id="filter">
+                <option value="none">Original</option>
+                <option value="grayscale(100%)">B&amp;W</option>
+                <option value="sepia(70%)">Sepia</option>
+                <option value="contrast(140%)">High Contrast</option>
+                <option value="saturate(140%)">Vibrant</option>
+                <option value="blur(2px)">Soft Blur</option>
+              </select>
+            </div>
+
+            <div class="frameContainer">
+              <label for="frame">𝓕𝓻𝓪𝓶𝓮:</label><br />
+              <select id="frame">
+                <option value="frame1.avif">Autumn</option>
+                <option value="frame2.jpg">Summer</option>
+                <option value="frame3.jpg">Winter</option>
+                <option value="frame4.jpg">School</option>
+                <option value="frame5.jpg">Ramen</option>
+                <option value="frame6.jpg">Valorant</option>
+              </select>
+            </div>
+          </div>
+          <p>
+            TIP: You may use the CAPTURE button to switch between automatic and
+            manual modes, and the TIMER button to set your preferred countdown.
+          </p>
+        </div>
+
+        <div class="photosContainer">
+          <canvas id="layoutCanvas"></canvas>
+        </div>
+      </div>
+
+      <footer>
+        <h5>© 2025 Adrian Julius Villaruel. All rights reserved.</h5>
+      </footer>
+    </div>
+
+    <script src="index.js"></script>
+  </body>
+</html>
